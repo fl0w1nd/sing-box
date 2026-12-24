@@ -56,7 +56,7 @@ func (r *queryLogTestRouter) Lookup(ctx context.Context, domain string, options 
 // outbound, is recorded as cached.
 func TestQueryLogLookupFromCache(t *testing.T) {
 	store := dnsquerylog.New(context.Background(), log.NewNOPFactory().NewLogger("test"), &option.DNSQueryLogOptions{Enabled: true, MemoryOnly: true})
-	require.NoError(t, store.Start(adapter.StartStateInitialize, nil))
+	require.NoError(t, store.Start(adapter.StartStateInitialize, adapter.NewScope(context.Background(), log.NewNOPFactory().NewLogger("test"))))
 	defer store.Close()
 	router := store.WrapRouter(&queryLogTestRouter{client: NewClient(ClientOptions{
 		Context: context.Background(),
@@ -80,7 +80,7 @@ func TestQueryLogLookupFromCache(t *testing.T) {
 func TestQueryLogStatusFromClient(t *testing.T) {
 	for _, disableCache := range []bool{false, true} {
 		store := dnsquerylog.New(context.Background(), log.NewNOPFactory().NewLogger("test"), &option.DNSQueryLogOptions{Enabled: true, MemoryOnly: true})
-		require.NoError(t, store.Start(adapter.StartStateInitialize, nil))
+		require.NoError(t, store.Start(adapter.StartStateInitialize, adapter.NewScope(context.Background(), log.NewNOPFactory().NewLogger("test"))))
 		router := store.WrapRouter(&queryLogTestRouter{client: NewClient(ClientOptions{
 			Context:      context.Background(),
 			DisableCache: disableCache,
@@ -113,7 +113,7 @@ func TestQueryLogStatusFromClient(t *testing.T) {
 // as an upstream answer.
 func TestQueryLogBackgroundRefreshRejected(t *testing.T) {
 	store := dnsquerylog.New(context.Background(), log.NewNOPFactory().NewLogger("test"), &option.DNSQueryLogOptions{Enabled: true, MemoryOnly: true})
-	require.NoError(t, store.Start(adapter.StartStateInitialize, nil))
+	require.NoError(t, store.Start(adapter.StartStateInitialize, adapter.NewScope(context.Background(), log.NewNOPFactory().NewLogger("test"))))
 	defer store.Close()
 	client := NewClient(ClientOptions{
 		Context: service.ContextWithPtr(context.Background(), store),
@@ -143,7 +143,7 @@ func TestQueryLogBackgroundRefreshRejected(t *testing.T) {
 // recorded as a failed exchange.
 func TestQueryLogCanceledExchange(t *testing.T) {
 	store := dnsquerylog.New(context.Background(), log.NewNOPFactory().NewLogger("test"), &option.DNSQueryLogOptions{Enabled: true, MemoryOnly: true})
-	require.NoError(t, store.Start(adapter.StartStateInitialize, nil))
+	require.NoError(t, store.Start(adapter.StartStateInitialize, adapter.NewScope(context.Background(), log.NewNOPFactory().NewLogger("test"))))
 	defer store.Close()
 	router := store.WrapRouter(&queryLogTestRouter{client: NewClient(ClientOptions{
 		Context: context.Background(),

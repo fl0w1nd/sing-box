@@ -129,6 +129,7 @@ func (s *Store) Start(stage adapter.StartStage, scope *adapter.Scope) error {
 	}
 	s.started.Store(true)
 	activeStores.Add(1)
+	scope.Add(s.Close)
 	return nil
 }
 
@@ -175,8 +176,14 @@ func (s *Store) WrapRouter(router adapter.DNSRouter) adapter.DNSRouter {
 	return &Router{DNSRouter: router, store: s}
 }
 
+// add adds entry unless the store is closed. Close flushes with the lock held
+// after it clears started, so an entry added before that is written.
 func (s *Store) add(entry Entry) {
 	s.access.Lock()
+	if !s.started.Load() {
+		s.access.Unlock()
+		return
+	}
 	entry.ID = s.nextID()
 	s.ring[s.ringHead] = entry
 	s.ringHead = (s.ringHead + 1) % len(s.ring)

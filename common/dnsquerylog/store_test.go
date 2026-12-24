@@ -30,7 +30,7 @@ func newTestStore(t *testing.T, options option.DNSQueryLogOptions) *Store {
 		options.Path = t.TempDir()
 	}
 	store := New(context.Background(), log.NewNOPFactory().NewLogger("test"), &options)
-	require.NoError(t, store.Start(adapter.StartStateInitialize, nil))
+	require.NoError(t, store.Start(adapter.StartStateInitialize, adapter.NewScope(context.Background(), store.logger)))
 	t.Cleanup(func() {
 		store.Close()
 	})
@@ -269,6 +269,40 @@ func TestPersistentStoreDiscardsPartialWrite(t *testing.T) {
 	entries := queryAll(t, second, Filter{})
 	require.Len(t, entries, 2)
 	require.Equal(t, "second-0.test", entries[0].Domain)
+}
+
+// The scope the store starts in closes it, as the core does when it stops.
+func TestStoreClosedByScope(t *testing.T) {
+	directory := t.TempDir()
+	logger := log.NewNOPFactory().NewLogger("test")
+	store := New(context.Background(), logger, &option.DNSQueryLogOptions{Enabled: true, Path: directory})
+	scope := adapter.NewScope(context.Background(), logger)
+	require.NoError(t, scope.Start(store.Name(), store, adapter.StartStateInitialize))
+	require.Equal(t, int32(1), activeStores.Load())
+	subscription := store.Subscribe()
+	addEntries(store, 3, "closing")
+	require.NoError(t, scope.Close())
+	require.Zero(t, activeStores.Load())
+	for range 3 {
+		<-subscription.Entries()
+	}
+	_, open := <-subscription.Entries()
+	require.False(t, open)
+	require.Len(t, queryAll(t, newTestStore(t, option.DNSQueryLogOptions{Path: directory}), Filter{}), 3)
+}
+
+// A query can end after the store is closed. Its entry would never be written,
+// so it is not kept either.
+func TestStoreIgnoresEntriesAfterClose(t *testing.T) {
+	for _, memoryOnly := range []bool{true, false} {
+		store := newTestStore(t, option.DNSQueryLogOptions{MemoryOnly: memoryOnly})
+		addEntries(store, 2, "before")
+		require.NoError(t, store.Close())
+		addEntries(store, 3, "after")
+		status := store.Status()
+		require.Equal(t, 2, status.MemoryEntries)
+		require.Zero(t, status.Pending)
+	}
 }
 
 func TestStoreClear(t *testing.T) {
