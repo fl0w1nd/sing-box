@@ -17,17 +17,21 @@ type serverInfo struct {
 	detour  string
 }
 
-// SetServers records the address and detour of each configured DNS server,
-// so that exchanges are logged with them and not only with the tag. It must
-// be called before the store starts.
-func (s *Store) SetServers(servers []option.DNSServerOptions) {
-	if s == nil {
-		return
+// serverTable describes the configured DNS servers by tag, so that exchanges
+// are recorded with the address and detour and not only with the tag.
+type serverTable map[string]serverInfo
+
+func newServerTable(servers []option.DNSServerOptions) serverTable {
+	table := make(serverTable, len(servers))
+	for i, server := range servers {
+		tag := server.Tag
+		if tag == "" {
+			// The tag box.New gives to a server without one.
+			tag = strconv.Itoa(i)
+		}
+		table[tag] = describeServer(server)
 	}
-	s.servers = make(map[string]serverInfo, len(servers))
-	for _, server := range servers {
-		s.servers[server.Tag] = describeServer(server)
-	}
+	return table
 }
 
 // serverOf returns the address and detour of transport. The local and dhcp
@@ -35,8 +39,8 @@ func (s *Store) SetServers(servers []option.DNSServerOptions) {
 // now. Others with runtime addresses, such as tailscale, route domains to
 // different resolvers or answer some themselves, so their address list would
 // not tell which one a query used.
-func (s *Store) serverOf(transport adapter.DNSTransport) serverInfo {
-	info := s.servers[transport.Tag()]
+func (t serverTable) serverOf(transport adapter.DNSTransport) serverInfo {
+	info := t[transport.Tag()]
 	switch transport.Type() {
 	case C.DNSTypeLocal, C.DNSTypeDHCP:
 		if configured, isConfigured := transport.(adapter.DNSTransportWithConfiguration); isConfigured {

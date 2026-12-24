@@ -17,13 +17,18 @@ import (
 	"github.com/miekg/dns"
 )
 
-// activeStores lets the hooks return at once when no store is running.
-var activeStores atomic.Int32
+// activeRecorders lets the hooks return at once when nothing is recorded. It
+// counts the running stores and the queries Router.Query is making.
+var activeRecorders atomic.Int32
 
 type recordContextKey struct{}
 
 type record struct {
-	store  *Store
+	// store is nil when the entry is only returned to the caller of
+	// Router.Query.
+	store   *Store
+	servers serverTable
+
 	access sync.Mutex
 	start  time.Time
 	entry  Entry
@@ -33,17 +38,32 @@ type record struct {
 }
 
 func recordFromContext(ctx context.Context) *record {
-	if activeStores.Load() == 0 {
+	if activeRecorders.Load() == 0 {
 		return nil
 	}
 	rec, _ := ctx.Value(recordContextKey{}).(*record)
 	return rec
 }
 
+// withoutRecord returns ctx without the record of the query it belongs to, so
+// that a query made to answer that one, such as for the address of a DNS
+// server, is not recorded as a part of it.
+func withoutRecord(ctx context.Context) context.Context {
+	if recordFromContext(ctx) == nil {
+		return ctx
+	}
+	return context.WithValue(ctx, recordContextKey{}, (*record)(nil))
+}
+
 func (s *Store) beginRecord(ctx context.Context, method string, domain string, queryType string) (context.Context, *record) {
+	return beginRecord(ctx, s, s.servers, method, domain, queryType)
+}
+
+func beginRecord(ctx context.Context, store *Store, servers serverTable, method string, domain string, queryType string) (context.Context, *record) {
 	rec := &record{
-		store: s,
-		start: time.Now(),
+		store:   store,
+		servers: servers,
+		start:   time.Now(),
 		entry: Entry{
 			Method:    method,
 			Domain:    strings.TrimSuffix(domain, "."),
@@ -73,11 +93,13 @@ func (s *Store) beginRecord(ctx context.Context, method string, domain string, q
 	return context.WithValue(ctx, recordContextKey{}, rec), rec
 }
 
-func (r *record) finish(response *dns.Msg, addresses []netip.Addr, err error) {
+// finish completes the record, adds its entry to the store, if any, and
+// returns the entry. Only the first call has an effect.
+func (r *record) finish(response *dns.Msg, addresses []netip.Addr, err error) Entry {
 	r.access.Lock()
 	if r.done {
 		r.access.Unlock()
-		return
+		return Entry{}
 	}
 	r.done = true
 	entry := r.entry
@@ -107,7 +129,10 @@ func (r *record) finish(response *dns.Msg, addresses []netip.Addr, err error) {
 		}
 	}
 	entry.Status = computeStatus(&entry, strategyRejected, err)
-	r.store.add(entry)
+	if r.store != nil {
+		entry.ID = r.store.add(entry)
+	}
+	return entry
 }
 
 func computeStatus(entry *Entry, strategyRejected bool, err error) string {
@@ -317,7 +342,7 @@ func BeginBackground(ctx context.Context, message *dns.Msg) (context.Context, fu
 }
 
 func backgroundStore(ctx context.Context, message *dns.Msg) *Store {
-	if activeStores.Load() == 0 || len(message.Question) == 0 {
+	if activeRecorders.Load() == 0 || len(message.Question) == 0 {
 		return nil
 	}
 	store := service.PtrFromContext[Store](ctx)
@@ -331,7 +356,7 @@ func backgroundStore(ctx context.Context, message *dns.Msg) *Store {
 // must be called with the result. Exchanges outside of a recorded query are
 // recorded as their own entries. Canceled exchanges are left out.
 func BeginUpstream(ctx context.Context, transport adapter.DNSTransport, message *dns.Msg) func(response *dns.Msg, err error) {
-	if activeStores.Load() == 0 || len(message.Question) == 0 {
+	if activeRecorders.Load() == 0 || len(message.Question) == 0 {
 		return noopFinish
 	}
 	question := message.Question[0]
@@ -346,7 +371,7 @@ func BeginUpstream(ctx context.Context, transport adapter.DNSTransport, message 
 		rec = background
 	}
 	start := time.Now()
-	server := rec.store.serverOf(transport)
+	server := rec.servers.serverOf(transport)
 	return func(response *dns.Msg, err error) {
 		if errors.Is(err, context.Canceled) {
 			// The router cancels the exchanges still running once it has

@@ -63,7 +63,7 @@ Interval for writing entries to the files.
 
 | Method       | Description                                             |
 |--------------|---------------------------------------------------------|
-| `exchange`   | Queries of clients, from `hijack-dns` and DNS inbounds  |
+| `exchange`   | Queries of clients, from `hijack-dns` and DNS inbounds, and of [`QueryDNS`](/configuration/service/api/#query-dns) |
 | `lookup`     | Lookups sing-box makes for routing and dialing          |
 | `background` | Background refreshes of the optimistic cache            |
 

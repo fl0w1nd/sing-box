@@ -119,10 +119,26 @@ Besides `daemon.StartedService`, the server provides the gRPC service `daemon.Ex
 |  | `SubscribeDNSQueryLog` | Receive new entries |
 |  | `GetDNSQueryLogStats` | Statistics by status, time, domain, client and server |
 |  | `ClearDNSQueryLog` | Clear the log |
+| `dns_query` | `QueryDNS` | Make a DNS query and return the answer and how it was made, without the DNS query log enabled |
 | `dns_cache` | `ClearDNSCache` | Clear the DNS cache |
 | `tailscale_force_relay` | `SetTailscaleForceRelay`, `SubscribeTailscaleForceRelayStatus` | Switch and observe the Tailscale force relay |
 
 The `dns_query_log` capability means that the instance supports the log. Use `GetDNSQueryLogStatus` to tell whether it is enabled.
+
+#### Query DNS
+
+`QueryDNS` queries `domain` with the current DNS configuration, rules and cache, and returns an entry like those of the [DNS query log](/configuration/experimental/dns-query-log/#entries). `queryType` is a type name such as `AAAA` or `HTTPS`. `A` is used by default.
+
+The query has no inbound, source address, user or process, so rules with these conditions may answer the queries of clients differently. Like any other query, it is cached, allocates FakeIP addresses and updates the reverse mapping.
+
+With the DNS query log enabled, the entry is also written to the log, with the same `id`. Otherwise it is not written, and `id` is `0`.
+
+| Case | Result |
+|---|---|
+| `NXDOMAIN`, `SERVFAIL`, rejected by a rule, timeout or error of a DNS server | An entry |
+| Invalid domain or type | `INVALID_ARGUMENT` |
+| sing-box is not running | `UNAVAILABLE` |
+| Canceled by the caller, or past its deadline | `CANCELLED`, `DEADLINE_EXCEEDED` |
 
 #### Clear DNS cache
 

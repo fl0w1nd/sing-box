@@ -107,6 +107,7 @@ The daemon serves a separate gRPC service next to the upstream `StartedService`,
 * `SubscribeOutboundProviders` and `UpdateOutboundProvider`: provider status, including subscription traffic and expiry, and manual updates.
 * `SetTailscaleForceRelay` and `SubscribeTailscaleForceRelayStatus`: make every Tailscale endpoint reach peers only through DERP relays, switched at runtime and kept in the cache file.
 * `GetDNSQueryLogStatus`, `QueryDNSQueryLog`, `SubscribeDNSQueryLog`, `GetDNSQueryLogStats` and `ClearDNSQueryLog`: the DNS query log, queried with filters and cursor pages, newest first, followed live, or summarized.
+* `QueryDNS`: query a domain with the running DNS configuration and get the answer with the matched rules and each exchange with a DNS server, whether or not the DNS query log is enabled.
 * `ClearDNSCache`: clear the DNS cache, without the Clash API.
 
 ## License

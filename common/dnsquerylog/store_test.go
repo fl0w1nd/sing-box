@@ -278,11 +278,11 @@ func TestStoreClosedByScope(t *testing.T) {
 	store := New(context.Background(), logger, &option.DNSQueryLogOptions{Enabled: true, Path: directory})
 	scope := adapter.NewScope(context.Background(), logger)
 	require.NoError(t, scope.Start(store.Name(), store, adapter.StartStateInitialize))
-	require.Equal(t, int32(1), activeStores.Load())
+	require.Equal(t, int32(1), activeRecorders.Load())
 	subscription := store.Subscribe()
 	addEntries(store, 3, "closing")
 	require.NoError(t, scope.Close())
-	require.Zero(t, activeStores.Load())
+	require.Zero(t, activeRecorders.Load())
 	for range 3 {
 		<-subscription.Entries()
 	}
@@ -429,7 +429,7 @@ func TestRouterRecordsQueries(t *testing.T) {
 	remote := &testTransport{tag: "remote", transportType: C.DNSTypeHTTPS}
 	polluted := &testTransport{tag: "local", transportType: C.DNSTypeUDP}
 	fakeIP := &testTransport{tag: "fakeip", transportType: C.DNSTypeFakeIP}
-	router := store.WrapRouter(&testRouter{exchange: func(ctx context.Context, message *dns.Msg) (*dns.Msg, error) {
+	router := NewRouter(&testRouter{exchange: func(ctx context.Context, message *dns.Msg) (*dns.Msg, error) {
 		switch message.Question[0].Name {
 		case "evaluated.test.":
 			Rule(ctx, 0, &testRule{action: &testAction{actionType: C.RuleActionTypeEvaluate}})
@@ -470,7 +470,7 @@ func TestRouterRecordsQueries(t *testing.T) {
 			finish(nil, err)
 			return nil, err
 		}
-	}})
+	}}, store, nil)
 	ctx := adapter.WithContext(context.Background(), &adapter.InboundContext{
 		Inbound:     "dns-in",
 		InboundType: C.TypeDirect,
@@ -611,7 +611,4 @@ func TestHooksWithoutStore(t *testing.T) {
 	_, finishBackground := BeginBackground(ctx, message)
 	finishBackground(nil, nil)
 	Rule(ctx, 0, &testRule{action: &testAction{actionType: C.RuleActionTypeRoute}})
-	var store *Store
-	router := &testRouter{}
-	require.Same(t, adapter.DNSRouter(router), store.WrapRouter(router))
 }

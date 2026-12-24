@@ -116,10 +116,26 @@ TLS 配置,参阅 [TLS](/zh/configuration/shared/tls/#inbound)。
 |  | `SubscribeDNSQueryLog` | 接收新记录 |
 |  | `GetDNSQueryLogStats` | 按状态、时间、域名、客户端与服务器统计 |
 |  | `ClearDNSQueryLog` | 清空日志 |
+| `dns_query` | `QueryDNS` | 主动查询 DNS，返回应答与查询过程，不需要启用 DNS 查询日志 |
 | `dns_cache` | `ClearDNSCache` | 清除 DNS 缓存 |
 | `tailscale_force_relay` | `SetTailscaleForceRelay`、`SubscribeTailscaleForceRelayStatus` | 切换与观察 Tailscale 强制中继 |
 
 能力 `dns_query_log` 表示实例支持该日志，是否已启用以 `GetDNSQueryLogStatus` 为准。
+
+#### 主动查询 DNS
+
+`QueryDNS` 用当前的 DNS 配置、规则与缓存查询 `domain`，返回一条 [DNS 查询日志](/zh/configuration/experimental/dns-query-log/#记录)格式的记录。`queryType` 是 `AAAA`、`HTTPS` 等类型名，默认使用 `A`。
+
+查询不带入站、来源地址、用户与进程，因此依赖这些条件的规则，结果可能与客户端的真实查询不同。它与真实查询一样会写入缓存、分配 FakeIP 地址并更新反向映射。
+
+启用 DNS 查询日志时，记录同时写入日志，`id` 相同；未启用时不写入，`id` 为 `0`。
+
+| 情况 | 结果 |
+|---|---|
+| `NXDOMAIN`、`SERVFAIL`、规则拒绝、DNS 服务器超时或出错 | 返回记录 |
+| 域名或类型无效 | `INVALID_ARGUMENT` |
+| sing-box 未运行 | `UNAVAILABLE` |
+| 调用方取消或超过其期限 | `CANCELLED`、`DEADLINE_EXCEEDED` |
 
 #### 清除 DNS 缓存
 

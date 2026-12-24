@@ -35,6 +35,7 @@ func TestExtensionCapabilitiesKeepStartedAPIVersion(t *testing.T) {
 	}
 	if versions["outbound_provider"] != 1 || versions["dns_query_log"] != DNSQueryLogExtensionVersion ||
 		versions["dns_cache"] != DNSCacheExtensionVersion ||
+		versions["dns_query"] != DNSQueryExtensionVersion ||
 		withTailscale != (versions["tailscale_force_relay"] == TailscaleForceRelayExtensionVersion) {
 		t.Fatalf("unexpected extension capabilities: %+v", versions)
 	}

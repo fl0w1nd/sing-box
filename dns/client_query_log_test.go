@@ -58,10 +58,10 @@ func TestQueryLogLookupFromCache(t *testing.T) {
 	store := dnsquerylog.New(context.Background(), log.NewNOPFactory().NewLogger("test"), &option.DNSQueryLogOptions{Enabled: true, MemoryOnly: true})
 	require.NoError(t, store.Start(adapter.StartStateInitialize, adapter.NewScope(context.Background(), log.NewNOPFactory().NewLogger("test"))))
 	defer store.Close()
-	router := store.WrapRouter(&queryLogTestRouter{client: NewClient(ClientOptions{
+	router := dnsquerylog.NewRouter(&queryLogTestRouter{client: NewClient(ClientOptions{
 		Context: context.Background(),
 		Logger:  log.NewNOPFactory().NewLogger("test"),
-	})})
+	})}, store, nil)
 	options := adapter.DNSQueryOptions{Strategy: C.DomainStrategyIPv4Only}
 	for range 2 {
 		addresses, err := router.Lookup(context.Background(), "example.com", options)
@@ -81,11 +81,11 @@ func TestQueryLogStatusFromClient(t *testing.T) {
 	for _, disableCache := range []bool{false, true} {
 		store := dnsquerylog.New(context.Background(), log.NewNOPFactory().NewLogger("test"), &option.DNSQueryLogOptions{Enabled: true, MemoryOnly: true})
 		require.NoError(t, store.Start(adapter.StartStateInitialize, adapter.NewScope(context.Background(), log.NewNOPFactory().NewLogger("test"))))
-		router := store.WrapRouter(&queryLogTestRouter{client: NewClient(ClientOptions{
+		router := dnsquerylog.NewRouter(&queryLogTestRouter{client: NewClient(ClientOptions{
 			Context:      context.Background(),
 			DisableCache: disableCache,
 			Logger:       log.NewNOPFactory().NewLogger("test"),
-		})})
+		})}, store, nil)
 		options := adapter.DNSQueryOptions{Strategy: C.DomainStrategyIPv4Only}
 		for _, queryType := range []uint16{dns.TypeA, dns.TypeA, dns.TypeAAAA} {
 			message := new(dns.Msg)
@@ -145,10 +145,10 @@ func TestQueryLogCanceledExchange(t *testing.T) {
 	store := dnsquerylog.New(context.Background(), log.NewNOPFactory().NewLogger("test"), &option.DNSQueryLogOptions{Enabled: true, MemoryOnly: true})
 	require.NoError(t, store.Start(adapter.StartStateInitialize, adapter.NewScope(context.Background(), log.NewNOPFactory().NewLogger("test"))))
 	defer store.Close()
-	router := store.WrapRouter(&queryLogTestRouter{client: NewClient(ClientOptions{
+	router := dnsquerylog.NewRouter(&queryLogTestRouter{client: NewClient(ClientOptions{
 		Context: context.Background(),
 		Logger:  log.NewNOPFactory().NewLogger("test"),
-	})})
+	})}, store, nil)
 	for _, domain := range []string{"canceled.example.com.", "example.com."} {
 		message := new(dns.Msg)
 		message.SetQuestion(domain, dns.TypeA)

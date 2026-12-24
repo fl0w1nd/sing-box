@@ -74,11 +74,25 @@ type testConfiguredTransport struct {
 func (t *testConfiguredTransport) ServerAddresses() []netip.Addr { return t.addresses }
 func (t *testConfiguredTransport) SearchDomains() []string       { return nil }
 
+// A server without a tag is known by its index, as box.New creates it.
+func TestServerTableUntagged(t *testing.T) {
+	table := newServerTable([]option.DNSServerOptions{
+		remoteServer(C.DNSTypeUDP, "first", "192.0.2.1", 0, ""),
+		remoteServer(C.DNSTypeUDP, "", "192.0.2.2", 0, "out-2"),
+		remoteServer(C.DNSTypeUDP, "", "192.0.2.3", 0, ""),
+	})
+	require.Equal(t, serverTable{
+		"first": {address: "udp://192.0.2.1"},
+		"1":     {address: "udp://192.0.2.2", detour: "out-2"},
+		"2":     {address: "udp://192.0.2.3"},
+	}, table)
+}
+
 // Exchanges are logged with the configured address and detour, or with the
 // addresses a local server uses at the time.
 func TestUpstreamRecordsServer(t *testing.T) {
 	store := newTestStore(t, option.DNSQueryLogOptions{MemoryOnly: true})
-	store.SetServers([]option.DNSServerOptions{
+	NewRouter(&testRouter{}, store, []option.DNSServerOptions{
 		httpsServer(C.DNSTypeHTTPS, "remote", "dns.google", 443, "", "dns-out"),
 		{Type: C.DNSTypeLocal, Tag: "local", Options: &option.LocalDNSServerOptions{}},
 		{Type: C.DNSTypeTailscale, Tag: "tailscale", Options: &option.TailscaleDNSServerOptions{Endpoint: "ts-ep"}},

@@ -62,7 +62,7 @@
 
 | 方法           | 说明                               |
 |--------------|----------------------------------|
-| `exchange`   | 客户端的查询，来自 `hijack-dns` 与 DNS 入站 |
+| `exchange`   | 客户端的查询，来自 `hijack-dns` 与 DNS 入站，以及 [`QueryDNS`](/zh/configuration/service/api/#主动查询-dns) |
 | `lookup`     | sing-box 为路由和拨号发起的解析             |
 | `background` | 乐观缓存的后台刷新                        |
 

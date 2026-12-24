@@ -41,8 +41,8 @@ type Store struct {
 	memorySize    int
 	flushInterval time.Duration
 	segmentSize   int64
-	// servers is set by SetServers before start and read only after.
-	servers map[string]serverInfo
+	// servers is set by NewRouter before start and read only after.
+	servers serverTable
 
 	idCounter atomic.Uint64
 	started   atomic.Bool
@@ -128,7 +128,7 @@ func (s *Store) Start(stage adapter.StartStage, scope *adapter.Scope) error {
 		close(s.closed)
 	}
 	s.started.Store(true)
-	activeStores.Add(1)
+	activeRecorders.Add(1)
 	scope.Add(s.Close)
 	return nil
 }
@@ -137,7 +137,7 @@ func (s *Store) Close() error {
 	var err error
 	s.closeOnce.Do(func() {
 		if s.started.Swap(false) {
-			activeStores.Add(-1)
+			activeRecorders.Add(-1)
 			close(s.closing)
 			<-s.closed
 		}
@@ -167,22 +167,14 @@ func (s *Store) nextID() uint64 {
 	return s.idCounter.Add(1)
 }
 
-// WrapRouter returns router with its queries recorded, or router itself
-// when the store is nil.
-func (s *Store) WrapRouter(router adapter.DNSRouter) adapter.DNSRouter {
-	if s == nil {
-		return router
-	}
-	return &Router{DNSRouter: router, store: s}
-}
-
-// add adds entry unless the store is closed. Close flushes with the lock held
-// after it clears started, so an entry added before that is written.
-func (s *Store) add(entry Entry) {
+// add adds entry and returns the ID given to it, or zero when the store is
+// closed. Close flushes with the lock held after it clears started, so an entry
+// added before that is written.
+func (s *Store) add(entry Entry) uint64 {
 	s.access.Lock()
 	if !s.started.Load() {
 		s.access.Unlock()
-		return
+		return 0
 	}
 	entry.ID = s.nextID()
 	s.ring[s.ringHead] = entry
@@ -209,6 +201,7 @@ func (s *Store) add(entry Entry) {
 		default:
 		}
 	}
+	return entry.ID
 }
 
 // recentLocked returns the entries in memory, newest first.

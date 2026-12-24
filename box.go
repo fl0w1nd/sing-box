@@ -242,11 +242,10 @@ func New(options Options) (*Box, error) {
 	}
 	dnsQueryLog := dnsquerylog.New(ctx, logFactory.NewLogger("dns-query-log"), experimentalOptions.DNSQueryLog)
 	if dnsQueryLog != nil {
-		dnsQueryLog.SetServers(dnsOptions.Servers)
 		service.MustRegisterPtr(ctx, dnsQueryLog)
 		internalServices = append(internalServices, dnsQueryLog)
 	}
-	service.MustRegister[adapter.DNSRouter](ctx, dnsQueryLog.WrapRouter(dnsRouter))
+	service.MustRegister[adapter.DNSRouter](ctx, dnsquerylog.NewRouter(dnsRouter, dnsQueryLog, dnsOptions.Servers))
 	service.MustRegister[adapter.DNSRuleSetUpdateValidator](ctx, dnsRouter)
 	connectionManager := route.NewConnectionManager(ctx, logFactory.NewLogger("connection"))
 	service.MustRegister[adapter.ConnectionManager](ctx, connectionManager)

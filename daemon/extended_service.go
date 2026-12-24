@@ -32,6 +32,7 @@ func (s *ExtendedService) GetCapabilities(context.Context, *emptypb.Empty) (*Ext
 		{Name: "outbound_provider", Version: OutboundProviderExtensionVersion},
 		{Name: "dns_query_log", Version: DNSQueryLogExtensionVersion},
 		{Name: "dns_cache", Version: DNSCacheExtensionVersion},
+		{Name: "dns_query", Version: DNSQueryExtensionVersion},
 	}
 	if withTailscale {
 		capabilities = append(capabilities, &ExtensionCapability{Name: "tailscale_force_relay", Version: TailscaleForceRelayExtensionVersion})

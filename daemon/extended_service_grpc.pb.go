@@ -26,6 +26,7 @@ const (
 	ExtendedService_SubscribeDNSQueryLog_FullMethodName               = "/daemon.ExtendedService/SubscribeDNSQueryLog"
 	ExtendedService_ClearDNSQueryLog_FullMethodName                   = "/daemon.ExtendedService/ClearDNSQueryLog"
 	ExtendedService_ClearDNSCache_FullMethodName                      = "/daemon.ExtendedService/ClearDNSCache"
+	ExtendedService_QueryDNS_FullMethodName                           = "/daemon.ExtendedService/QueryDNS"
 )
 
 // ExtendedServiceClient is the client API for ExtendedService service.
@@ -43,6 +44,7 @@ type ExtendedServiceClient interface {
 	SubscribeDNSQueryLog(ctx context.Context, in *DNSQueryLogRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[DNSQueryLogEntry], error)
 	ClearDNSQueryLog(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	ClearDNSCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	QueryDNS(ctx context.Context, in *DNSQueryRequest, opts ...grpc.CallOption) (*DNSQueryLogEntry, error)
 }
 
 type extendedServiceClient struct {
@@ -190,6 +192,16 @@ func (c *extendedServiceClient) ClearDNSCache(ctx context.Context, in *emptypb.E
 	return out, nil
 }
 
+func (c *extendedServiceClient) QueryDNS(ctx context.Context, in *DNSQueryRequest, opts ...grpc.CallOption) (*DNSQueryLogEntry, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DNSQueryLogEntry)
+	err := c.cc.Invoke(ctx, ExtendedService_QueryDNS_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ExtendedServiceServer is the server API for ExtendedService service.
 // All implementations must embed UnimplementedExtendedServiceServer
 // for forward compatibility.
@@ -205,6 +217,7 @@ type ExtendedServiceServer interface {
 	SubscribeDNSQueryLog(*DNSQueryLogRequest, grpc.ServerStreamingServer[DNSQueryLogEntry]) error
 	ClearDNSQueryLog(context.Context, *emptypb.Empty) (*emptypb.Empty, error)
 	ClearDNSCache(context.Context, *emptypb.Empty) (*emptypb.Empty, error)
+	QueryDNS(context.Context, *DNSQueryRequest) (*DNSQueryLogEntry, error)
 	mustEmbedUnimplementedExtendedServiceServer()
 }
 
@@ -257,6 +270,10 @@ func (UnimplementedExtendedServiceServer) ClearDNSQueryLog(context.Context, *emp
 
 func (UnimplementedExtendedServiceServer) ClearDNSCache(context.Context, *emptypb.Empty) (*emptypb.Empty, error) {
 	return nil, status.Error(codes.Unimplemented, "method ClearDNSCache not implemented")
+}
+
+func (UnimplementedExtendedServiceServer) QueryDNS(context.Context, *DNSQueryRequest) (*DNSQueryLogEntry, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryDNS not implemented")
 }
 func (UnimplementedExtendedServiceServer) mustEmbedUnimplementedExtendedServiceServer() {}
 func (UnimplementedExtendedServiceServer) testEmbeddedByValue()                         {}
@@ -456,6 +473,24 @@ func _ExtendedService_ClearDNSCache_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ExtendedService_QueryDNS_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DNSQueryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ExtendedServiceServer).QueryDNS(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ExtendedService_QueryDNS_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ExtendedServiceServer).QueryDNS(ctx, req.(*DNSQueryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // ExtendedService_ServiceDesc is the grpc.ServiceDesc for ExtendedService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -494,6 +529,10 @@ var ExtendedService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ClearDNSCache",
 			Handler:    _ExtendedService_ClearDNSCache_Handler,
+		},
+		{
+			MethodName: "QueryDNS",
+			Handler:    _ExtendedService_QueryDNS_Handler,
 		},
 	},
 	Streams: []grpc.StreamDesc{

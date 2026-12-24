@@ -518,6 +518,59 @@ func (x *OutboundProviderItem) GetUrlTestDelay() int32 {
 	return 0
 }
 
+type DNSQueryRequest struct {
+	state  protoimpl.MessageState `protogen:"open.v1"`
+	Domain string                 `protobuf:"bytes,1,opt,name=domain,proto3" json:"domain,omitempty"`
+	// A type name such as AAAA or HTTPS, case-insensitive; empty picks A.
+	QueryType     string `protobuf:"bytes,2,opt,name=queryType,proto3" json:"queryType,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DNSQueryRequest) Reset() {
+	*x = DNSQueryRequest{}
+	mi := &file_daemon_extended_service_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DNSQueryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DNSQueryRequest) ProtoMessage() {}
+
+func (x *DNSQueryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_daemon_extended_service_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DNSQueryRequest.ProtoReflect.Descriptor instead.
+func (*DNSQueryRequest) Descriptor() ([]byte, []int) {
+	return file_daemon_extended_service_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *DNSQueryRequest) GetDomain() string {
+	if x != nil {
+		return x.Domain
+	}
+	return ""
+}
+
+func (x *DNSQueryRequest) GetQueryType() string {
+	if x != nil {
+		return x.QueryType
+	}
+	return ""
+}
+
 type DNSQueryLogStatus struct {
 	state      protoimpl.MessageState `protogen:"open.v1"`
 	Enabled    bool                   `protobuf:"varint,1,opt,name=enabled,proto3" json:"enabled,omitempty"`
@@ -536,7 +589,7 @@ type DNSQueryLogStatus struct {
 
 func (x *DNSQueryLogStatus) Reset() {
 	*x = DNSQueryLogStatus{}
-	mi := &file_daemon_extended_service_proto_msgTypes[9]
+	mi := &file_daemon_extended_service_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -548,7 +601,7 @@ func (x *DNSQueryLogStatus) String() string {
 func (*DNSQueryLogStatus) ProtoMessage() {}
 
 func (x *DNSQueryLogStatus) ProtoReflect() protoreflect.Message {
-	mi := &file_daemon_extended_service_proto_msgTypes[9]
+	mi := &file_daemon_extended_service_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -561,7 +614,7 @@ func (x *DNSQueryLogStatus) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DNSQueryLogStatus.ProtoReflect.Descriptor instead.
 func (*DNSQueryLogStatus) Descriptor() ([]byte, []int) {
-	return file_daemon_extended_service_proto_rawDescGZIP(), []int{9}
+	return file_daemon_extended_service_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *DNSQueryLogStatus) GetEnabled() bool {
@@ -652,7 +705,7 @@ type DNSQueryLogRequest struct {
 
 func (x *DNSQueryLogRequest) Reset() {
 	*x = DNSQueryLogRequest{}
-	mi := &file_daemon_extended_service_proto_msgTypes[10]
+	mi := &file_daemon_extended_service_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -664,7 +717,7 @@ func (x *DNSQueryLogRequest) String() string {
 func (*DNSQueryLogRequest) ProtoMessage() {}
 
 func (x *DNSQueryLogRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_daemon_extended_service_proto_msgTypes[10]
+	mi := &file_daemon_extended_service_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -677,7 +730,7 @@ func (x *DNSQueryLogRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DNSQueryLogRequest.ProtoReflect.Descriptor instead.
 func (*DNSQueryLogRequest) Descriptor() ([]byte, []int) {
-	return file_daemon_extended_service_proto_rawDescGZIP(), []int{10}
+	return file_daemon_extended_service_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *DNSQueryLogRequest) GetSearch() string {
@@ -761,7 +814,7 @@ type DNSQueryLogPage struct {
 
 func (x *DNSQueryLogPage) Reset() {
 	*x = DNSQueryLogPage{}
-	mi := &file_daemon_extended_service_proto_msgTypes[11]
+	mi := &file_daemon_extended_service_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -773,7 +826,7 @@ func (x *DNSQueryLogPage) String() string {
 func (*DNSQueryLogPage) ProtoMessage() {}
 
 func (x *DNSQueryLogPage) ProtoReflect() protoreflect.Message {
-	mi := &file_daemon_extended_service_proto_msgTypes[11]
+	mi := &file_daemon_extended_service_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -786,7 +839,7 @@ func (x *DNSQueryLogPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DNSQueryLogPage.ProtoReflect.Descriptor instead.
 func (*DNSQueryLogPage) Descriptor() ([]byte, []int) {
-	return file_daemon_extended_service_proto_rawDescGZIP(), []int{11}
+	return file_daemon_extended_service_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *DNSQueryLogPage) GetEntries() []*DNSQueryLogEntry {
@@ -805,7 +858,8 @@ func (x *DNSQueryLogPage) GetNext() uint64 {
 
 type DNSQueryLogEntry struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	Id    uint64                 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	// Zero in the result of QueryDNS when the entry is not in the log.
+	Id uint64 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
 	// Unix milliseconds.
 	Time int64 `protobuf:"varint,2,opt,name=time,proto3" json:"time,omitempty"`
 	// Microseconds.
@@ -836,7 +890,7 @@ type DNSQueryLogEntry struct {
 
 func (x *DNSQueryLogEntry) Reset() {
 	*x = DNSQueryLogEntry{}
-	mi := &file_daemon_extended_service_proto_msgTypes[12]
+	mi := &file_daemon_extended_service_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -848,7 +902,7 @@ func (x *DNSQueryLogEntry) String() string {
 func (*DNSQueryLogEntry) ProtoMessage() {}
 
 func (x *DNSQueryLogEntry) ProtoReflect() protoreflect.Message {
-	mi := &file_daemon_extended_service_proto_msgTypes[12]
+	mi := &file_daemon_extended_service_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -861,7 +915,7 @@ func (x *DNSQueryLogEntry) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DNSQueryLogEntry.ProtoReflect.Descriptor instead.
 func (*DNSQueryLogEntry) Descriptor() ([]byte, []int) {
-	return file_daemon_extended_service_proto_rawDescGZIP(), []int{12}
+	return file_daemon_extended_service_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *DNSQueryLogEntry) GetId() uint64 {
@@ -1037,7 +1091,7 @@ type DNSQueryLogRule struct {
 
 func (x *DNSQueryLogRule) Reset() {
 	*x = DNSQueryLogRule{}
-	mi := &file_daemon_extended_service_proto_msgTypes[13]
+	mi := &file_daemon_extended_service_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1049,7 +1103,7 @@ func (x *DNSQueryLogRule) String() string {
 func (*DNSQueryLogRule) ProtoMessage() {}
 
 func (x *DNSQueryLogRule) ProtoReflect() protoreflect.Message {
-	mi := &file_daemon_extended_service_proto_msgTypes[13]
+	mi := &file_daemon_extended_service_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1062,7 +1116,7 @@ func (x *DNSQueryLogRule) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DNSQueryLogRule.ProtoReflect.Descriptor instead.
 func (*DNSQueryLogRule) Descriptor() ([]byte, []int) {
-	return file_daemon_extended_service_proto_rawDescGZIP(), []int{13}
+	return file_daemon_extended_service_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *DNSQueryLogRule) GetIndex() int32 {
@@ -1115,7 +1169,7 @@ type DNSQueryLogUpstream struct {
 
 func (x *DNSQueryLogUpstream) Reset() {
 	*x = DNSQueryLogUpstream{}
-	mi := &file_daemon_extended_service_proto_msgTypes[14]
+	mi := &file_daemon_extended_service_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1127,7 +1181,7 @@ func (x *DNSQueryLogUpstream) String() string {
 func (*DNSQueryLogUpstream) ProtoMessage() {}
 
 func (x *DNSQueryLogUpstream) ProtoReflect() protoreflect.Message {
-	mi := &file_daemon_extended_service_proto_msgTypes[14]
+	mi := &file_daemon_extended_service_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1140,7 +1194,7 @@ func (x *DNSQueryLogUpstream) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DNSQueryLogUpstream.ProtoReflect.Descriptor instead.
 func (*DNSQueryLogUpstream) Descriptor() ([]byte, []int) {
-	return file_daemon_extended_service_proto_rawDescGZIP(), []int{14}
+	return file_daemon_extended_service_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *DNSQueryLogUpstream) GetServer() string {
@@ -1228,7 +1282,7 @@ type DNSQueryLogStatsRequest struct {
 
 func (x *DNSQueryLogStatsRequest) Reset() {
 	*x = DNSQueryLogStatsRequest{}
-	mi := &file_daemon_extended_service_proto_msgTypes[15]
+	mi := &file_daemon_extended_service_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1240,7 +1294,7 @@ func (x *DNSQueryLogStatsRequest) String() string {
 func (*DNSQueryLogStatsRequest) ProtoMessage() {}
 
 func (x *DNSQueryLogStatsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_daemon_extended_service_proto_msgTypes[15]
+	mi := &file_daemon_extended_service_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1253,7 +1307,7 @@ func (x *DNSQueryLogStatsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DNSQueryLogStatsRequest.ProtoReflect.Descriptor instead.
 func (*DNSQueryLogStatsRequest) Descriptor() ([]byte, []int) {
-	return file_daemon_extended_service_proto_rawDescGZIP(), []int{15}
+	return file_daemon_extended_service_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *DNSQueryLogStatsRequest) GetFilter() *DNSQueryLogRequest {
@@ -1322,7 +1376,7 @@ type DNSQueryLogStats struct {
 
 func (x *DNSQueryLogStats) Reset() {
 	*x = DNSQueryLogStats{}
-	mi := &file_daemon_extended_service_proto_msgTypes[16]
+	mi := &file_daemon_extended_service_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1334,7 +1388,7 @@ func (x *DNSQueryLogStats) String() string {
 func (*DNSQueryLogStats) ProtoMessage() {}
 
 func (x *DNSQueryLogStats) ProtoReflect() protoreflect.Message {
-	mi := &file_daemon_extended_service_proto_msgTypes[16]
+	mi := &file_daemon_extended_service_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1347,7 +1401,7 @@ func (x *DNSQueryLogStats) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DNSQueryLogStats.ProtoReflect.Descriptor instead.
 func (*DNSQueryLogStats) Descriptor() ([]byte, []int) {
-	return file_daemon_extended_service_proto_rawDescGZIP(), []int{16}
+	return file_daemon_extended_service_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *DNSQueryLogStats) GetTotal() int64 {
@@ -1476,7 +1530,7 @@ type DNSQueryLogStatsRule struct {
 
 func (x *DNSQueryLogStatsRule) Reset() {
 	*x = DNSQueryLogStatsRule{}
-	mi := &file_daemon_extended_service_proto_msgTypes[17]
+	mi := &file_daemon_extended_service_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1488,7 +1542,7 @@ func (x *DNSQueryLogStatsRule) String() string {
 func (*DNSQueryLogStatsRule) ProtoMessage() {}
 
 func (x *DNSQueryLogStatsRule) ProtoReflect() protoreflect.Message {
-	mi := &file_daemon_extended_service_proto_msgTypes[17]
+	mi := &file_daemon_extended_service_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1501,7 +1555,7 @@ func (x *DNSQueryLogStatsRule) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DNSQueryLogStatsRule.ProtoReflect.Descriptor instead.
 func (*DNSQueryLogStatsRule) Descriptor() ([]byte, []int) {
-	return file_daemon_extended_service_proto_rawDescGZIP(), []int{17}
+	return file_daemon_extended_service_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *DNSQueryLogStatsRule) GetIndex() int32 {
@@ -1544,7 +1598,7 @@ type DNSQueryLogStatsBucket struct {
 
 func (x *DNSQueryLogStatsBucket) Reset() {
 	*x = DNSQueryLogStatsBucket{}
-	mi := &file_daemon_extended_service_proto_msgTypes[18]
+	mi := &file_daemon_extended_service_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1556,7 +1610,7 @@ func (x *DNSQueryLogStatsBucket) String() string {
 func (*DNSQueryLogStatsBucket) ProtoMessage() {}
 
 func (x *DNSQueryLogStatsBucket) ProtoReflect() protoreflect.Message {
-	mi := &file_daemon_extended_service_proto_msgTypes[18]
+	mi := &file_daemon_extended_service_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1569,7 +1623,7 @@ func (x *DNSQueryLogStatsBucket) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DNSQueryLogStatsBucket.ProtoReflect.Descriptor instead.
 func (*DNSQueryLogStatsBucket) Descriptor() ([]byte, []int) {
-	return file_daemon_extended_service_proto_rawDescGZIP(), []int{18}
+	return file_daemon_extended_service_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *DNSQueryLogStatsBucket) GetTime() int64 {
@@ -1603,7 +1657,7 @@ type DNSQueryLogStatsCount struct {
 
 func (x *DNSQueryLogStatsCount) Reset() {
 	*x = DNSQueryLogStatsCount{}
-	mi := &file_daemon_extended_service_proto_msgTypes[19]
+	mi := &file_daemon_extended_service_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1615,7 +1669,7 @@ func (x *DNSQueryLogStatsCount) String() string {
 func (*DNSQueryLogStatsCount) ProtoMessage() {}
 
 func (x *DNSQueryLogStatsCount) ProtoReflect() protoreflect.Message {
-	mi := &file_daemon_extended_service_proto_msgTypes[19]
+	mi := &file_daemon_extended_service_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1628,7 +1682,7 @@ func (x *DNSQueryLogStatsCount) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DNSQueryLogStatsCount.ProtoReflect.Descriptor instead.
 func (*DNSQueryLogStatsCount) Descriptor() ([]byte, []int) {
-	return file_daemon_extended_service_proto_rawDescGZIP(), []int{19}
+	return file_daemon_extended_service_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *DNSQueryLogStatsCount) GetKey() string {
@@ -1663,7 +1717,7 @@ type DNSQueryLogUpstreamStats struct {
 
 func (x *DNSQueryLogUpstreamStats) Reset() {
 	*x = DNSQueryLogUpstreamStats{}
-	mi := &file_daemon_extended_service_proto_msgTypes[20]
+	mi := &file_daemon_extended_service_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1675,7 +1729,7 @@ func (x *DNSQueryLogUpstreamStats) String() string {
 func (*DNSQueryLogUpstreamStats) ProtoMessage() {}
 
 func (x *DNSQueryLogUpstreamStats) ProtoReflect() protoreflect.Message {
-	mi := &file_daemon_extended_service_proto_msgTypes[20]
+	mi := &file_daemon_extended_service_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1688,7 +1742,7 @@ func (x *DNSQueryLogUpstreamStats) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DNSQueryLogUpstreamStats.ProtoReflect.Descriptor instead.
 func (*DNSQueryLogUpstreamStats) Descriptor() ([]byte, []int) {
-	return file_daemon_extended_service_proto_rawDescGZIP(), []int{20}
+	return file_daemon_extended_service_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *DNSQueryLogUpstreamStats) GetServer() string {
@@ -1758,7 +1812,7 @@ type DNSQueryLogDuration struct {
 
 func (x *DNSQueryLogDuration) Reset() {
 	*x = DNSQueryLogDuration{}
-	mi := &file_daemon_extended_service_proto_msgTypes[21]
+	mi := &file_daemon_extended_service_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1770,7 +1824,7 @@ func (x *DNSQueryLogDuration) String() string {
 func (*DNSQueryLogDuration) ProtoMessage() {}
 
 func (x *DNSQueryLogDuration) ProtoReflect() protoreflect.Message {
-	mi := &file_daemon_extended_service_proto_msgTypes[21]
+	mi := &file_daemon_extended_service_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1783,7 +1837,7 @@ func (x *DNSQueryLogDuration) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DNSQueryLogDuration.ProtoReflect.Descriptor instead.
 func (*DNSQueryLogDuration) Descriptor() ([]byte, []int) {
-	return file_daemon_extended_service_proto_rawDescGZIP(), []int{21}
+	return file_daemon_extended_service_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *DNSQueryLogDuration) GetAverage() int64 {
@@ -1837,7 +1891,10 @@ const file_daemon_extended_service_proto_rawDesc = "" +
 	"\x03tag\x18\x01 \x01(\tR\x03tag\x12\x12\n" +
 	"\x04type\x18\x02 \x01(\tR\x04type\x12 \n" +
 	"\vurlTestTime\x18\x03 \x01(\x03R\vurlTestTime\x12\"\n" +
-	"\furlTestDelay\x18\x04 \x01(\x05R\furlTestDelay\"\xa1\x02\n" +
+	"\furlTestDelay\x18\x04 \x01(\x05R\furlTestDelay\"G\n" +
+	"\x0fDNSQueryRequest\x12\x16\n" +
+	"\x06domain\x18\x01 \x01(\tR\x06domain\x12\x1c\n" +
+	"\tqueryType\x18\x02 \x01(\tR\tqueryType\"\xa1\x02\n" +
 	"\x11DNSQueryLogStatus\x12\x18\n" +
 	"\aenabled\x18\x01 \x01(\bR\aenabled\x12\x1e\n" +
 	"\n" +
@@ -1971,7 +2028,7 @@ const file_daemon_extended_service_proto_rawDesc = "" +
 	"\x06detour\x18\b \x01(\tR\x06detour\"A\n" +
 	"\x13DNSQueryLogDuration\x12\x18\n" +
 	"\aaverage\x18\x01 \x01(\x03R\aaverage\x12\x10\n" +
-	"\x03p95\x18\x02 \x01(\x03R\x03p952\x99\a\n" +
+	"\x03p95\x18\x02 \x01(\x03R\x03p952\xda\a\n" +
 	"\x0fExtendedService\x12J\n" +
 	"\x0fGetCapabilities\x12\x16.google.protobuf.Empty\x1a\x1d.daemon.ExtensionCapabilities\"\x00\x12Y\n" +
 	"\x16SetTailscaleForceRelay\x12%.daemon.SetTailscaleForceRelayRequest\x1a\x16.google.protobuf.Empty\"\x00\x12c\n" +
@@ -1983,7 +2040,8 @@ const file_daemon_extended_service_proto_rawDesc = "" +
 	"\x13GetDNSQueryLogStats\x12\x1f.daemon.DNSQueryLogStatsRequest\x1a\x18.daemon.DNSQueryLogStats\"\x00\x12P\n" +
 	"\x14SubscribeDNSQueryLog\x12\x1a.daemon.DNSQueryLogRequest\x1a\x18.daemon.DNSQueryLogEntry\"\x000\x01\x12D\n" +
 	"\x10ClearDNSQueryLog\x12\x16.google.protobuf.Empty\x1a\x16.google.protobuf.Empty\"\x00\x12A\n" +
-	"\rClearDNSCache\x12\x16.google.protobuf.Empty\x1a\x16.google.protobuf.Empty\"\x00B%Z#github.com/sagernet/sing-box/daemonb\x06proto3"
+	"\rClearDNSCache\x12\x16.google.protobuf.Empty\x1a\x16.google.protobuf.Empty\"\x00\x12?\n" +
+	"\bQueryDNS\x12\x17.daemon.DNSQueryRequest\x1a\x18.daemon.DNSQueryLogEntry\"\x00B%Z#github.com/sagernet/sing-box/daemonb\x06proto3"
 
 var (
 	file_daemon_extended_service_proto_rawDescOnce sync.Once
@@ -1998,7 +2056,7 @@ func file_daemon_extended_service_proto_rawDescGZIP() []byte {
 }
 
 var (
-	file_daemon_extended_service_proto_msgTypes = make([]protoimpl.MessageInfo, 25)
+	file_daemon_extended_service_proto_msgTypes = make([]protoimpl.MessageInfo, 26)
 	file_daemon_extended_service_proto_goTypes  = []any{
 		(*ExtensionCapabilities)(nil),            // 0: daemon.ExtensionCapabilities
 		(*ExtensionCapability)(nil),              // 1: daemon.ExtensionCapability
@@ -2009,23 +2067,24 @@ var (
 		(*OutboundProviderStatus)(nil),           // 6: daemon.OutboundProviderStatus
 		(*OutboundProviderSubscriptionInfo)(nil), // 7: daemon.OutboundProviderSubscriptionInfo
 		(*OutboundProviderItem)(nil),             // 8: daemon.OutboundProviderItem
-		(*DNSQueryLogStatus)(nil),                // 9: daemon.DNSQueryLogStatus
-		(*DNSQueryLogRequest)(nil),               // 10: daemon.DNSQueryLogRequest
-		(*DNSQueryLogPage)(nil),                  // 11: daemon.DNSQueryLogPage
-		(*DNSQueryLogEntry)(nil),                 // 12: daemon.DNSQueryLogEntry
-		(*DNSQueryLogRule)(nil),                  // 13: daemon.DNSQueryLogRule
-		(*DNSQueryLogUpstream)(nil),              // 14: daemon.DNSQueryLogUpstream
-		(*DNSQueryLogStatsRequest)(nil),          // 15: daemon.DNSQueryLogStatsRequest
-		(*DNSQueryLogStats)(nil),                 // 16: daemon.DNSQueryLogStats
-		(*DNSQueryLogStatsRule)(nil),             // 17: daemon.DNSQueryLogStatsRule
-		(*DNSQueryLogStatsBucket)(nil),           // 18: daemon.DNSQueryLogStatsBucket
-		(*DNSQueryLogStatsCount)(nil),            // 19: daemon.DNSQueryLogStatsCount
-		(*DNSQueryLogUpstreamStats)(nil),         // 20: daemon.DNSQueryLogUpstreamStats
-		(*DNSQueryLogDuration)(nil),              // 21: daemon.DNSQueryLogDuration
-		nil,                                      // 22: daemon.DNSQueryLogStats.StatusesEntry
-		nil,                                      // 23: daemon.DNSQueryLogStats.MethodsEntry
-		nil,                                      // 24: daemon.DNSQueryLogStatsBucket.StatusesEntry
-		(*emptypb.Empty)(nil),                    // 25: google.protobuf.Empty
+		(*DNSQueryRequest)(nil),                  // 9: daemon.DNSQueryRequest
+		(*DNSQueryLogStatus)(nil),                // 10: daemon.DNSQueryLogStatus
+		(*DNSQueryLogRequest)(nil),               // 11: daemon.DNSQueryLogRequest
+		(*DNSQueryLogPage)(nil),                  // 12: daemon.DNSQueryLogPage
+		(*DNSQueryLogEntry)(nil),                 // 13: daemon.DNSQueryLogEntry
+		(*DNSQueryLogRule)(nil),                  // 14: daemon.DNSQueryLogRule
+		(*DNSQueryLogUpstream)(nil),              // 15: daemon.DNSQueryLogUpstream
+		(*DNSQueryLogStatsRequest)(nil),          // 16: daemon.DNSQueryLogStatsRequest
+		(*DNSQueryLogStats)(nil),                 // 17: daemon.DNSQueryLogStats
+		(*DNSQueryLogStatsRule)(nil),             // 18: daemon.DNSQueryLogStatsRule
+		(*DNSQueryLogStatsBucket)(nil),           // 19: daemon.DNSQueryLogStatsBucket
+		(*DNSQueryLogStatsCount)(nil),            // 20: daemon.DNSQueryLogStatsCount
+		(*DNSQueryLogUpstreamStats)(nil),         // 21: daemon.DNSQueryLogUpstreamStats
+		(*DNSQueryLogDuration)(nil),              // 22: daemon.DNSQueryLogDuration
+		nil,                                      // 23: daemon.DNSQueryLogStats.StatusesEntry
+		nil,                                      // 24: daemon.DNSQueryLogStats.MethodsEntry
+		nil,                                      // 25: daemon.DNSQueryLogStatsBucket.StatusesEntry
+		(*emptypb.Empty)(nil),                    // 26: google.protobuf.Empty
 	}
 )
 
@@ -2034,48 +2093,50 @@ var file_daemon_extended_service_proto_depIdxs = []int32{
 	6,  // 1: daemon.OutboundProviderStatusUpdate.providers:type_name -> daemon.OutboundProviderStatus
 	7,  // 2: daemon.OutboundProviderStatus.subscriptionInfo:type_name -> daemon.OutboundProviderSubscriptionInfo
 	8,  // 3: daemon.OutboundProviderStatus.items:type_name -> daemon.OutboundProviderItem
-	12, // 4: daemon.DNSQueryLogPage.entries:type_name -> daemon.DNSQueryLogEntry
-	13, // 5: daemon.DNSQueryLogEntry.rules:type_name -> daemon.DNSQueryLogRule
-	14, // 6: daemon.DNSQueryLogEntry.upstreams:type_name -> daemon.DNSQueryLogUpstream
-	10, // 7: daemon.DNSQueryLogStatsRequest.filter:type_name -> daemon.DNSQueryLogRequest
-	22, // 8: daemon.DNSQueryLogStats.statuses:type_name -> daemon.DNSQueryLogStats.StatusesEntry
-	18, // 9: daemon.DNSQueryLogStats.buckets:type_name -> daemon.DNSQueryLogStatsBucket
-	19, // 10: daemon.DNSQueryLogStats.topDomains:type_name -> daemon.DNSQueryLogStatsCount
-	19, // 11: daemon.DNSQueryLogStats.topBlockedDomains:type_name -> daemon.DNSQueryLogStatsCount
-	19, // 12: daemon.DNSQueryLogStats.topClients:type_name -> daemon.DNSQueryLogStatsCount
-	19, // 13: daemon.DNSQueryLogStats.queryTypes:type_name -> daemon.DNSQueryLogStatsCount
-	20, // 14: daemon.DNSQueryLogStats.upstreams:type_name -> daemon.DNSQueryLogUpstreamStats
-	21, // 15: daemon.DNSQueryLogStats.duration:type_name -> daemon.DNSQueryLogDuration
-	21, // 16: daemon.DNSQueryLogStats.upstreamDuration:type_name -> daemon.DNSQueryLogDuration
-	23, // 17: daemon.DNSQueryLogStats.methods:type_name -> daemon.DNSQueryLogStats.MethodsEntry
-	19, // 18: daemon.DNSQueryLogStats.topInternalDomains:type_name -> daemon.DNSQueryLogStatsCount
-	17, // 19: daemon.DNSQueryLogStats.topBlockedRules:type_name -> daemon.DNSQueryLogStatsRule
-	24, // 20: daemon.DNSQueryLogStatsBucket.statuses:type_name -> daemon.DNSQueryLogStatsBucket.StatusesEntry
-	21, // 21: daemon.DNSQueryLogUpstreamStats.duration:type_name -> daemon.DNSQueryLogDuration
-	25, // 22: daemon.ExtendedService.GetCapabilities:input_type -> google.protobuf.Empty
+	13, // 4: daemon.DNSQueryLogPage.entries:type_name -> daemon.DNSQueryLogEntry
+	14, // 5: daemon.DNSQueryLogEntry.rules:type_name -> daemon.DNSQueryLogRule
+	15, // 6: daemon.DNSQueryLogEntry.upstreams:type_name -> daemon.DNSQueryLogUpstream
+	11, // 7: daemon.DNSQueryLogStatsRequest.filter:type_name -> daemon.DNSQueryLogRequest
+	23, // 8: daemon.DNSQueryLogStats.statuses:type_name -> daemon.DNSQueryLogStats.StatusesEntry
+	19, // 9: daemon.DNSQueryLogStats.buckets:type_name -> daemon.DNSQueryLogStatsBucket
+	20, // 10: daemon.DNSQueryLogStats.topDomains:type_name -> daemon.DNSQueryLogStatsCount
+	20, // 11: daemon.DNSQueryLogStats.topBlockedDomains:type_name -> daemon.DNSQueryLogStatsCount
+	20, // 12: daemon.DNSQueryLogStats.topClients:type_name -> daemon.DNSQueryLogStatsCount
+	20, // 13: daemon.DNSQueryLogStats.queryTypes:type_name -> daemon.DNSQueryLogStatsCount
+	21, // 14: daemon.DNSQueryLogStats.upstreams:type_name -> daemon.DNSQueryLogUpstreamStats
+	22, // 15: daemon.DNSQueryLogStats.duration:type_name -> daemon.DNSQueryLogDuration
+	22, // 16: daemon.DNSQueryLogStats.upstreamDuration:type_name -> daemon.DNSQueryLogDuration
+	24, // 17: daemon.DNSQueryLogStats.methods:type_name -> daemon.DNSQueryLogStats.MethodsEntry
+	20, // 18: daemon.DNSQueryLogStats.topInternalDomains:type_name -> daemon.DNSQueryLogStatsCount
+	18, // 19: daemon.DNSQueryLogStats.topBlockedRules:type_name -> daemon.DNSQueryLogStatsRule
+	25, // 20: daemon.DNSQueryLogStatsBucket.statuses:type_name -> daemon.DNSQueryLogStatsBucket.StatusesEntry
+	22, // 21: daemon.DNSQueryLogUpstreamStats.duration:type_name -> daemon.DNSQueryLogDuration
+	26, // 22: daemon.ExtendedService.GetCapabilities:input_type -> google.protobuf.Empty
 	2,  // 23: daemon.ExtendedService.SetTailscaleForceRelay:input_type -> daemon.SetTailscaleForceRelayRequest
-	25, // 24: daemon.ExtendedService.SubscribeTailscaleForceRelayStatus:input_type -> google.protobuf.Empty
-	25, // 25: daemon.ExtendedService.SubscribeOutboundProviders:input_type -> google.protobuf.Empty
+	26, // 24: daemon.ExtendedService.SubscribeTailscaleForceRelayStatus:input_type -> google.protobuf.Empty
+	26, // 25: daemon.ExtendedService.SubscribeOutboundProviders:input_type -> google.protobuf.Empty
 	4,  // 26: daemon.ExtendedService.UpdateOutboundProvider:input_type -> daemon.OutboundProviderRequest
-	25, // 27: daemon.ExtendedService.GetDNSQueryLogStatus:input_type -> google.protobuf.Empty
-	10, // 28: daemon.ExtendedService.QueryDNSQueryLog:input_type -> daemon.DNSQueryLogRequest
-	15, // 29: daemon.ExtendedService.GetDNSQueryLogStats:input_type -> daemon.DNSQueryLogStatsRequest
-	10, // 30: daemon.ExtendedService.SubscribeDNSQueryLog:input_type -> daemon.DNSQueryLogRequest
-	25, // 31: daemon.ExtendedService.ClearDNSQueryLog:input_type -> google.protobuf.Empty
-	25, // 32: daemon.ExtendedService.ClearDNSCache:input_type -> google.protobuf.Empty
-	0,  // 33: daemon.ExtendedService.GetCapabilities:output_type -> daemon.ExtensionCapabilities
-	25, // 34: daemon.ExtendedService.SetTailscaleForceRelay:output_type -> google.protobuf.Empty
-	3,  // 35: daemon.ExtendedService.SubscribeTailscaleForceRelayStatus:output_type -> daemon.TailscaleForceRelayStatus
-	5,  // 36: daemon.ExtendedService.SubscribeOutboundProviders:output_type -> daemon.OutboundProviderStatusUpdate
-	25, // 37: daemon.ExtendedService.UpdateOutboundProvider:output_type -> google.protobuf.Empty
-	9,  // 38: daemon.ExtendedService.GetDNSQueryLogStatus:output_type -> daemon.DNSQueryLogStatus
-	11, // 39: daemon.ExtendedService.QueryDNSQueryLog:output_type -> daemon.DNSQueryLogPage
-	16, // 40: daemon.ExtendedService.GetDNSQueryLogStats:output_type -> daemon.DNSQueryLogStats
-	12, // 41: daemon.ExtendedService.SubscribeDNSQueryLog:output_type -> daemon.DNSQueryLogEntry
-	25, // 42: daemon.ExtendedService.ClearDNSQueryLog:output_type -> google.protobuf.Empty
-	25, // 43: daemon.ExtendedService.ClearDNSCache:output_type -> google.protobuf.Empty
-	33, // [33:44] is the sub-list for method output_type
-	22, // [22:33] is the sub-list for method input_type
+	26, // 27: daemon.ExtendedService.GetDNSQueryLogStatus:input_type -> google.protobuf.Empty
+	11, // 28: daemon.ExtendedService.QueryDNSQueryLog:input_type -> daemon.DNSQueryLogRequest
+	16, // 29: daemon.ExtendedService.GetDNSQueryLogStats:input_type -> daemon.DNSQueryLogStatsRequest
+	11, // 30: daemon.ExtendedService.SubscribeDNSQueryLog:input_type -> daemon.DNSQueryLogRequest
+	26, // 31: daemon.ExtendedService.ClearDNSQueryLog:input_type -> google.protobuf.Empty
+	26, // 32: daemon.ExtendedService.ClearDNSCache:input_type -> google.protobuf.Empty
+	9,  // 33: daemon.ExtendedService.QueryDNS:input_type -> daemon.DNSQueryRequest
+	0,  // 34: daemon.ExtendedService.GetCapabilities:output_type -> daemon.ExtensionCapabilities
+	26, // 35: daemon.ExtendedService.SetTailscaleForceRelay:output_type -> google.protobuf.Empty
+	3,  // 36: daemon.ExtendedService.SubscribeTailscaleForceRelayStatus:output_type -> daemon.TailscaleForceRelayStatus
+	5,  // 37: daemon.ExtendedService.SubscribeOutboundProviders:output_type -> daemon.OutboundProviderStatusUpdate
+	26, // 38: daemon.ExtendedService.UpdateOutboundProvider:output_type -> google.protobuf.Empty
+	10, // 39: daemon.ExtendedService.GetDNSQueryLogStatus:output_type -> daemon.DNSQueryLogStatus
+	12, // 40: daemon.ExtendedService.QueryDNSQueryLog:output_type -> daemon.DNSQueryLogPage
+	17, // 41: daemon.ExtendedService.GetDNSQueryLogStats:output_type -> daemon.DNSQueryLogStats
+	13, // 42: daemon.ExtendedService.SubscribeDNSQueryLog:output_type -> daemon.DNSQueryLogEntry
+	26, // 43: daemon.ExtendedService.ClearDNSQueryLog:output_type -> google.protobuf.Empty
+	26, // 44: daemon.ExtendedService.ClearDNSCache:output_type -> google.protobuf.Empty
+	13, // 45: daemon.ExtendedService.QueryDNS:output_type -> daemon.DNSQueryLogEntry
+	34, // [34:46] is the sub-list for method output_type
+	22, // [22:34] is the sub-list for method input_type
 	22, // [22:22] is the sub-list for extension type_name
 	22, // [22:22] is the sub-list for extension extendee
 	0,  // [0:22] is the sub-list for field type_name
@@ -2092,7 +2153,7 @@ func file_daemon_extended_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_daemon_extended_service_proto_rawDesc), len(file_daemon_extended_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   25,
+			NumMessages:   26,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
