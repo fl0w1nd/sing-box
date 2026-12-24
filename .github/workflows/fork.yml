@@ -245,6 +245,11 @@ jobs:
           pattern: binary-*
           path: release-assets
           merge-multiple: true
+      - name: Archive docs
+        run: |
+          set -euo pipefail
+          release/docs.sh "$RUNNER_TEMP/docs"
+          (cd "$RUNNER_TEMP/docs" && zip -qr - .) > "release-assets/sing-box-${TAG#v}-docs.zip"
       - name: Publish
         run: |
           set -euo pipefail
