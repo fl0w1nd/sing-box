@@ -6,6 +6,8 @@ A fork of [sing-box](https://github.com/SagerNet/sing-box), the universal proxy 
 
 Upstream documentation: https://sing-box.sagernet.org
 
+The configuration documentation in [docs/configuration](docs/configuration/index.md) ([中文](docs/configuration/index.zh.md)) covers the features below as well. Each release has it as `sing-box-<version>-docs.zip`.
+
 ## Extended features
 
 ### Outbound providers

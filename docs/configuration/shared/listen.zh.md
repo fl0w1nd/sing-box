@@ -45,7 +45,7 @@ icon: material/new-box
   "udp_timeout": "",
   "detour": "",
 
-  // 废弃的
+  // 已移除的
   
   "sniff": false,
   "sniff_override_destination": false,
@@ -129,7 +129,7 @@ icon: material/new-box
 
 TCP keep alive 初始周期。
 
-默认使用 `5m`。
+sing-box Extended 默认使用 `15s`，上游 sing-box 默认使用 `5m`。
 
 #### tcp_keep_alive_interval
 
@@ -155,9 +155,9 @@ UDP NAT 过期时间。
 
 #### sniff
 
-!!! failure "已在 sing-box 1.11.0 废弃"
+!!! failure "已在 sing-box 1.13.0 中被移除"
 
-    入站字段已废弃且将在 sing-box 1.12.0 中被移除，参阅 [迁移指南](/zh/migration/#迁移旧的入站字段到规则动作).
+    入站字段已在 sing-box 1.11.0 废弃且在 sing-box 1.13.0 中被移除，参阅 [迁移指南](/zh/migration/#迁移旧的入站字段到规则动作).
 
 启用协议探测。
 
@@ -165,9 +165,9 @@ UDP NAT 过期时间。
 
 #### sniff_override_destination
 
-!!! failure "已在 sing-box 1.11.0 废弃"
+!!! failure "已在 sing-box 1.13.0 中被移除"
 
-    入站字段已废弃且将在 sing-box 1.12.0 中被移除。
+    入站字段已在 sing-box 1.11.0 废弃且在 sing-box 1.13.0 中被移除。
 
 用探测出的域名覆盖连接目标地址。
 
@@ -175,9 +175,9 @@ UDP NAT 过期时间。
 
 #### sniff_timeout
 
-!!! failure "已在 sing-box 1.11.0 废弃"
+!!! failure "已在 sing-box 1.13.0 中被移除"
 
-    入站字段已废弃且将在 sing-box 1.12.0 中被移除，参阅 [迁移指南](/zh/migration/#迁移旧的入站字段到规则动作).
+    入站字段已在 sing-box 1.11.0 废弃且在 sing-box 1.13.0 中被移除，参阅 [迁移指南](/zh/migration/#迁移旧的入站字段到规则动作).
 
 探测超时时间。
 
@@ -185,9 +185,9 @@ UDP NAT 过期时间。
 
 #### domain_strategy
 
-!!! failure "已在 sing-box 1.11.0 废弃"
+!!! failure "已在 sing-box 1.13.0 中被移除"
 
-    入站字段已废弃且将在 sing-box 1.12.0 中被移除，参阅 [迁移指南](/zh/migration/#迁移旧的入站字段到规则动作).
+    入站字段已在 sing-box 1.11.0 废弃且在 sing-box 1.13.0 中被移除，参阅 [迁移指南](/zh/migration/#迁移旧的入站字段到规则动作).
 
 可选值： `prefer_ipv4` `prefer_ipv6` `ipv4_only` `ipv6_only`。
 
@@ -197,9 +197,9 @@ UDP NAT 过期时间。
 
 #### udp_disable_domain_unmapping
 
-!!! failure "已在 sing-box 1.11.0 废弃"
+!!! failure "已在 sing-box 1.13.0 中被移除"
 
-    入站字段已废弃且将在 sing-box 1.12.0 中被移除，参阅 [迁移指南](/zh/migration/#迁移旧的入站字段到规则动作).
+    入站字段已在 sing-box 1.11.0 废弃且在 sing-box 1.13.0 中被移除，参阅 [迁移指南](/zh/migration/#迁移旧的入站字段到规则动作).
 
 如果启用，对于地址为域的 UDP 代理请求，将在响应中发送原始包地址而不是映射的域。
 

@@ -155,7 +155,7 @@ icon: material/new-box
 
 TCP keep alive 初始周期。
 
-默认使用 `5m`。
+sing-box Extended 默认使用 `15s`，上游 sing-box 默认使用 `5m`。
 
 #### tcp_keep_alive_interval
 

@@ -154,6 +154,12 @@ An imported outbound can use another imported node as its `detour`. The provider
 
 For chained proxies, we recommend pointing the downstream node's `detour` to a statically configured Selector or URLTest group that selects upstream provider nodes. If subscription nodes refer to each other directly, users must keep those references valid across updates.
 
+Outbounds of the types `direct`, `block`, `dns`, `selector` and `urltest` in a subscription are not imported, and a node whose full tag is already used by another outbound is skipped. If an updated node fails to start, its previous instance is kept while the others are updated.
+
+A provider with a cached subscription starts with the cached nodes. Without a cache, the subscription is downloaded during startup, and sing-box fails to start if the download fails or yields no usable node. The `http_client` must therefore reach the URL without any group that depends on the provider.
+
+A subscription can be at most 16 MiB, and each request times out after 30 seconds.
+
 Configuring a provider enables CacheFile for subscription persistence. `cache_file.path` controls its location; the provider still opens it when `cache_file.enabled` is false.
 
 Selector and URLTest group filters apply only to dynamic provider members and match their full provider-prefixed tags. Existing URLTest code owns delay measurement and best-node selection.

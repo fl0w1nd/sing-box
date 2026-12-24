@@ -38,7 +38,7 @@
 
 启用缓存文件。
 
-配置 Outbound Provider 时会自动启用缓存文件，以便启动期间立即加载缓存节点。省略 `cache_file` 时，缓存使用默认路径 `cache.db`。
+配置了[出站提供者](/zh/configuration/provider/)时总是启用缓存文件，即使 `enabled` 为 `false`，以便启动期间立即加载缓存节点。省略 `cache_file` 时，缓存使用默认路径 `cache.db`。
 
 #### path
 

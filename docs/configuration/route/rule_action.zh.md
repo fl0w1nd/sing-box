@@ -270,13 +270,13 @@ UDP 连接超时时间。
 {
   "action": "sniff",
   "sniffer": [],
-  "timeout": ""
+  "timeout": "",
+  "override_destination": false,
+  "override_direct": false
 }
 ```
 
 `sniff` 对连接执行协议嗅探。
-
-对于已弃用的 `inbound.sniff` 选项，被视为在路由之前执行的 `sniff`。
 
 #### sniffer
 
@@ -291,6 +291,26 @@ UDP 连接超时时间。
 探测超时时间。
 
 默认使用 300ms。
+
+#### override_destination
+
+!!! question "仅 sing-box Extended"
+
+把连接交给出站时，以探测到的域名替换目标 IP，由代理服务器解析域名。
+
+不影响规则匹配：域名规则匹配探测到的域名，IP 规则匹配原始 IP。
+
+只使用从连接中读到的域名：TLS 或 QUIC 的服务器名称，或 HTTP 的主机名。
+
+出站为 `direct` 或端点，或目标已被路由选项覆盖时，保留原目标。
+
+#### override_direct
+
+!!! question "仅 sing-box Extended"
+
+对 `direct` 出站同样替换目标，由其重新解析域名。未启用 `override_destination` 时无效。
+
+用于服务端：客户端已在自己一侧解析了域名。通常只对代理入站设置。
 
 ### resolve
 

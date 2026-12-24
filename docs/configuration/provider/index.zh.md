@@ -154,6 +154,12 @@ sing-box 不支持的字段会被省略，例如 Sub-Store 为 AnyTLS 生成的 
 
 链式代理建议让下游节点的 `detour` 指向静态配置的 Selector 或 URLTest 策略组，由策略组选择上游 Provider 节点。直接引用订阅节点时，使用者需自行维护刷新后的引用关系。
 
+订阅中类型为 `direct`、`block`、`dns`、`selector` 和 `urltest` 的出站不会导入；完整标签已被其他出站使用的节点会被跳过。更新后的节点启动失败时保留它原来的实例，其余节点照常更新。
+
+有订阅缓存的 Provider 使用缓存的节点启动。没有缓存时，订阅在启动期间下载；下载失败或没有可用节点时，sing-box 启动失败。因此 `http_client` 必须能在不经过依赖该 Provider 的策略组的情况下访问订阅地址。
+
+订阅内容最大 16 MiB，每次请求 30 秒超时。
+
 配置 Provider 会启用 CacheFile 保存订阅。`cache_file.path` 可指定文件位置；即使 `cache_file.enabled` 为 false，Provider 也会打开该文件。
 
 Selector 和 URLTest 的组级 `include`/`exclude` 只过滤 Provider 动态成员，并匹配带 Provider 前缀的完整标签。URLTest 延迟和最优节点选择统一由现有 URLTest 系统管理。

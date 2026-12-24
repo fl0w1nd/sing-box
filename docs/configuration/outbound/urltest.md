@@ -10,6 +10,10 @@
     "proxy-b",
     "proxy-c"
   ],
+  "providers": [],
+  "use_all_providers": false,
+  "include": "",
+  "exclude": "",
   "url": "",
   "interval": "",
   "tolerance": 0,
@@ -22,9 +26,37 @@
 
 #### outbounds
 
-==Required==
-
 List of outbound tags to test.
+
+Required unless `providers` or `use_all_providers` is set.
+
+#### providers
+
+!!! question "sing-box Extended only"
+
+List of [outbound provider](/configuration/provider/) tags whose nodes are added to the group.
+
+The nodes follow `outbounds`, and are updated at runtime with the provider.
+
+#### use_all_providers
+
+!!! question "sing-box Extended only"
+
+Use the nodes of every outbound provider. `providers` is ignored if enabled.
+
+#### include
+
+!!! question "sing-box Extended only"
+
+Regular expression. Only provider nodes whose full tag matches are used.
+
+The full tag of a provider node is `<provider tag>/<node name>` by default. `outbounds` is not filtered.
+
+#### exclude
+
+!!! question "sing-box Extended only"
+
+Regular expression. Provider nodes whose full tag matches are left out. Takes precedence over `include`.
 
 #### url
 

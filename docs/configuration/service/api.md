@@ -101,3 +101,41 @@ Update interval of the dashboard.
 #### tls
 
 TLS configuration, see [TLS](/configuration/shared/tls/#inbound).
+
+### Extended Service
+
+!!! question "sing-box Extended only"
+
+Besides `daemon.StartedService`, the server provides the gRPC service `daemon.ExtendedService` on the same port, with the same authentication.
+
+`GetCapabilities` returns the capabilities of the running instance and their versions. Check it before calling the other methods.
+
+| Capability | Methods | Description |
+|---|---|---|
+| `outbound_provider` | `SubscribeOutboundProviders` | Status of the [outbound providers](/configuration/provider/): update time, errors, traffic, expiry, and nodes with their delays |
+|  | `UpdateOutboundProvider` | Update a provider now. Returns `ABORTED` if it is already updating |
+| `dns_query_log` | `GetDNSQueryLogStatus` | Whether the [DNS query log](/configuration/experimental/dns-query-log/) is enabled, its location and size |
+|  | `QueryDNSQueryLog` | Query entries by filter and page, newest first. 100 entries per page by default, 1000 at most |
+|  | `SubscribeDNSQueryLog` | Receive new entries |
+|  | `GetDNSQueryLogStats` | Statistics by status, time, domain, client and server |
+|  | `ClearDNSQueryLog` | Clear the log |
+| `dns_cache` | `ClearDNSCache` | Clear the DNS cache |
+| `tailscale_force_relay` | `SetTailscaleForceRelay`, `SubscribeTailscaleForceRelayStatus` | Switch and observe the Tailscale force relay |
+
+The `dns_query_log` capability means that the instance supports the log. Use `GetDNSQueryLogStatus` to tell whether it is enabled.
+
+#### Clear DNS cache
+
+Clears the memory and optimistic cache, the DNS cache in the cache file, the system DNS cache and the reverse mapping, like `/cache/dns/flush` of the Clash API.
+
+Also available as a command:
+
+```bash
+sing-box api dns-cache clear
+```
+
+#### Tailscale force relay
+
+When enabled, all [Tailscale endpoints](/configuration/endpoint/tailscale/) reach their peers only through DERP relays.
+
+It applies to the whole process, has no configuration field, and is kept in the [cache file](/configuration/experimental/cache-file/). Without a cache file, it lasts until sing-box stops.

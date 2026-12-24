@@ -38,7 +38,7 @@
 
 Enable cache file.
 
-Outbound providers automatically enable the cache file so cached nodes are available during startup. When `cache_file` is omitted, the cache uses the default `cache.db` path.
+[Outbound providers](/configuration/provider/) always enable the cache file, even if `enabled` is `false`, so cached nodes are available during startup. When `cache_file` is omitted, the cache uses the default `cache.db` path.
 
 #### path
 

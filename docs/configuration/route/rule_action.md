@@ -280,13 +280,13 @@ of accepted values and platform notes.
 {
   "action": "sniff",
   "sniffer": [],
-  "timeout": ""
+  "timeout": "",
+  "override_destination": false,
+  "override_direct": false
 }
 ```
 
 `sniff` performs protocol sniffing on connections.
-
-For deprecated `inbound.sniff` options, it is considered to `sniff()` performed before routing.
 
 #### sniffer
 
@@ -301,6 +301,26 @@ Available protocol values an be found on in [Protocol Sniff](../sniff/)
 Timeout for sniffing.
 
 `300ms` is used by default.
+
+#### override_destination
+
+!!! question "sing-box Extended only"
+
+Replace the destination IP with the sniffed domain when the connection is handed to the outbound, so that the proxy server resolves the domain.
+
+Rule matching is not affected: domain rules match the sniffed domain and IP rules match the original IP.
+
+Only a domain read from the connection itself is used: the TLS or QUIC server name, or the HTTP host.
+
+The destination is kept if the outbound is `direct` or an endpoint, or if it was overridden by route options.
+
+#### override_direct
+
+!!! question "sing-box Extended only"
+
+Also replace the destination for `direct` outbounds, which then resolve the domain again. Has no effect without `override_destination`.
+
+Intended for servers, whose clients have already resolved the domain on their side, and typically only for the proxy inbounds.
 
 ### resolve
 

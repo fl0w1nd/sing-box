@@ -157,7 +157,7 @@ Disable TCP keep alive.
 
 TCP keep alive initial period.
 
-`5m` will be used by default.
+`15s` will be used by default in sing-box Extended, `5m` in upstream sing-box.
 
 #### tcp_keep_alive_interval
 

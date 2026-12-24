@@ -45,7 +45,7 @@ icon: material/new-box
   "udp_timeout": "",
   "detour": "",
 
-  // Deprecated
+  // Removed
   
   "sniff": false,
   "sniff_override_destination": false,
@@ -129,7 +129,7 @@ Disable TCP keep alive.
 
 TCP keep alive initial period.
 
-`5m` will be used by default.
+`15s` will be used by default in sing-box Extended, `5m` in upstream sing-box.
 
 #### tcp_keep_alive_interval
 
@@ -155,9 +155,9 @@ Requires target inbound support, see [Injectable](/configuration/inbound/#fields
 
 #### sniff
 
-!!! failure "Deprecated in sing-box 1.11.0"
+!!! failure "Removed in sing-box 1.13.0"
 
-    Inbound fields are deprecated and will be removed in sing-box 1.13.0, check [Migration](/migration/#migrate-legacy-inbound-fields-to-rule-actions).
+    Inbound fields are deprecated in sing-box 1.11.0 and removed in sing-box 1.13.0, check [Migration](/migration/#migrate-legacy-inbound-fields-to-rule-actions).
 
 Enable sniffing.
 
@@ -165,9 +165,9 @@ See [Protocol Sniff](/configuration/route/sniff/) for details.
 
 #### sniff_override_destination
 
-!!! failure "Deprecated in sing-box 1.11.0"
+!!! failure "Removed in sing-box 1.13.0"
 
-    Inbound fields are deprecated and will be removed in sing-box 1.13.0.
+    Inbound fields are deprecated in sing-box 1.11.0 and removed in sing-box 1.13.0.
 
 Override the connection destination address with the sniffed domain.
 
@@ -175,9 +175,9 @@ If the domain name is invalid (like tor), this will not work.
 
 #### sniff_timeout
 
-!!! failure "Deprecated in sing-box 1.11.0"
+!!! failure "Removed in sing-box 1.13.0"
 
-    Inbound fields are deprecated and will be removed in sing-box 1.13.0, check [Migration](/migration/#migrate-legacy-inbound-fields-to-rule-actions).
+    Inbound fields are deprecated in sing-box 1.11.0 and removed in sing-box 1.13.0, check [Migration](/migration/#migrate-legacy-inbound-fields-to-rule-actions).
 
 Timeout for sniffing.
 
@@ -185,9 +185,9 @@ Timeout for sniffing.
 
 #### domain_strategy
 
-!!! failure "Deprecated in sing-box 1.11.0"
+!!! failure "Removed in sing-box 1.13.0"
 
-    Inbound fields are deprecated and will be removed in sing-box 1.13.0, check [Migration](/migration/#migrate-legacy-inbound-fields-to-rule-actions).
+    Inbound fields are deprecated in sing-box 1.11.0 and removed in sing-box 1.13.0, check [Migration](/migration/#migrate-legacy-inbound-fields-to-rule-actions).
 
 One of `prefer_ipv4` `prefer_ipv6` `ipv4_only` `ipv6_only`.
 
@@ -197,9 +197,9 @@ If `sniff_override_destination` is in effect, its value will be taken as a fallb
 
 #### udp_disable_domain_unmapping
 
-!!! failure "Deprecated in sing-box 1.11.0"
+!!! failure "Removed in sing-box 1.13.0"
 
-    Inbound fields are deprecated and will be removed in sing-box 1.13.0, check [Migration](/migration/#migrate-legacy-inbound-fields-to-rule-actions).
+    Inbound fields are deprecated in sing-box 1.11.0 and removed in sing-box 1.13.0, check [Migration](/migration/#migrate-legacy-inbound-fields-to-rule-actions).
 
 If enabled, for UDP proxy requests addressed to a domain, 
 the original packet address will be sent in the response instead of the mapped domain.

@@ -98,3 +98,41 @@ API 密钥。
 #### tls
 
 TLS 配置,参阅 [TLS](/zh/configuration/shared/tls/#inbound)。
+
+### 扩展服务
+
+!!! question "仅 sing-box Extended"
+
+除 `daemon.StartedService` 外，服务器在同一端口上提供 gRPC 服务 `daemon.ExtendedService`，认证方式相同。
+
+`GetCapabilities` 返回运行中的实例支持的能力与版本，调用其他方法前应先据此判断。
+
+| 能力 | 方法 | 说明 |
+|---|---|---|
+| `outbound_provider` | `SubscribeOutboundProviders` | [出站提供者](/zh/configuration/provider/)的状态：更新时间、错误、流量、到期时间、节点与延迟 |
+|  | `UpdateOutboundProvider` | 立即更新一个提供者；已在更新时返回 `ABORTED` |
+| `dns_query_log` | `GetDNSQueryLogStatus` | [DNS 查询日志](/zh/configuration/experimental/dns-query-log/)是否启用、保存位置与大小 |
+|  | `QueryDNSQueryLog` | 按条件分页查询，新的在前；每页默认 100 条，最多 1000 条 |
+|  | `SubscribeDNSQueryLog` | 接收新记录 |
+|  | `GetDNSQueryLogStats` | 按状态、时间、域名、客户端与服务器统计 |
+|  | `ClearDNSQueryLog` | 清空日志 |
+| `dns_cache` | `ClearDNSCache` | 清除 DNS 缓存 |
+| `tailscale_force_relay` | `SetTailscaleForceRelay`、`SubscribeTailscaleForceRelayStatus` | 切换与观察 Tailscale 强制中继 |
+
+能力 `dns_query_log` 表示实例支持该日志，是否已启用以 `GetDNSQueryLogStatus` 为准。
+
+#### 清除 DNS 缓存
+
+清除内存缓存与乐观缓存、缓存文件中的 DNS 缓存、系统 DNS 缓存与反向映射，与 Clash API 的 `/cache/dns/flush` 相同。
+
+也可以使用命令：
+
+```bash
+sing-box api dns-cache clear
+```
+
+#### Tailscale 强制中继
+
+启用后，所有 [Tailscale 端点](/zh/configuration/endpoint/tailscale/)只通过 DERP 中继连接其他节点。
+
+它对整个进程生效，没有对应的配置字段，状态保存在[缓存文件](/zh/configuration/experimental/cache-file/)中。没有缓存文件时，有效期到 sing-box 停止为止。

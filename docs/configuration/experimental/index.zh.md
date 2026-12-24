@@ -12,7 +12,9 @@
   "experimental": {
     "cache_file": {},
     "clash_api": {},
-    "v2ray_api": {}
+    "v2ray_api": {},
+    "unified_delay": {},
+    "dns_query_log": {}
   }
 }
 ```
@@ -24,3 +26,5 @@
 | `cache_file` | [缓存文件](./cache-file/)     |
 | `clash_api`  | [Clash API](./clash-api/) |
 | `v2ray_api`  | [V2Ray API](./v2ray-api/) |
+| `unified_delay` | [统一延迟](./unified-delay/) |
+| `dns_query_log` | [DNS 查询日志](./dns-query-log/) |
