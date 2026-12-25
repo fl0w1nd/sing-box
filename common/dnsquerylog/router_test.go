@@ -91,7 +91,7 @@ func TestQueryWithoutStore(t *testing.T) {
 			message.SetQuestion("nested.test.", dns.TypeA)
 			Rule(ctx, 9, &testRule{action: &testAction{actionType: C.RuleActionTypeReject}})
 			BeginUpstream(ctx, nested, message)(answer(message, "9.9.9.9"), nil)
-			MarkOptimistic(ctx)
+			MarkOptimistic(ctx, nil)
 			MarkRejected(ctx, nil)
 			MarkStrategyRejected(ctx)
 			return nil

@@ -31,6 +31,16 @@ func (t *queryLogTestTransport) Exchange(_ context.Context, message *dns.Msg) (*
 	}
 	response := new(dns.Msg)
 	response.SetReply(message)
+	if message.Question[0].Qtype == dns.TypeAAAA {
+		return response, nil
+	}
+	if message.Question[0].Name == "ipv6.example.com." {
+		response.Ns = append(response.Ns, &dns.SOA{
+			Hdr:    dns.RR_Header{Name: "example.com.", Rrtype: dns.TypeSOA, Class: dns.ClassINET, Ttl: 30},
+			Minttl: 30,
+		})
+		return response, nil
+	}
 	response.Answer = append(response.Answer, &dns.A{
 		Hdr: dns.RR_Header{Name: message.Question[0].Name, Rrtype: dns.TypeA, Class: dns.ClassINET, Ttl: 30},
 		A:   netip.MustParseAddr("1.2.3.4").AsSlice(),
@@ -73,6 +83,31 @@ func TestQueryLogLookupFromCache(t *testing.T) {
 	require.Len(t, entries, 2)
 	// Newest first.
 	require.Equal(t, []string{dnsquerylog.StatusCached, dnsquerylog.StatusUpstream}, []string{entries[0].Status, entries[1].Status})
+}
+
+// A lookup keeps the types it asked for when only some of them were answered
+// from the cache.
+func TestQueryLogLookupPartlyFromCache(t *testing.T) {
+	for _, domain := range []string{"example.com", "ipv6.example.com"} {
+		store := dnsquerylog.New(context.Background(), log.NewNOPFactory().NewLogger("test"), &option.DNSQueryLogOptions{Enabled: true, MemoryOnly: true})
+		require.NoError(t, store.Start(adapter.StartStateInitialize, adapter.NewScope(context.Background(), log.NewNOPFactory().NewLogger("test"))))
+		router := dnsquerylog.NewRouter(&queryLogTestRouter{client: NewClient(ClientOptions{
+			Context: context.Background(),
+			Logger:  log.NewNOPFactory().NewLogger("test"),
+		})}, store, nil)
+		for range 2 {
+			_, err := router.Lookup(context.Background(), domain, adapter.DNSQueryOptions{})
+			require.NoError(t, err)
+		}
+		entries, _, err := store.Query(context.Background(), dnsquerylog.Filter{}, 0, 10)
+		require.NoError(t, err)
+		require.Len(t, entries, 2)
+		// Newest first. An empty answer without an SOA record is not cached.
+		require.Len(t, entries[0].Upstreams, 1, domain)
+		require.Equal(t, "AAAA", entries[0].Upstreams[0].QueryType, domain)
+		require.Equal(t, []string{"A,AAAA", "A,AAAA"}, []string{entries[0].QueryType, entries[1].QueryType}, domain)
+		store.Close()
+	}
 }
 
 // The query log tells an answer excluded by the domain strategy from a cache

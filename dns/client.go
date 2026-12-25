@@ -587,7 +587,7 @@ func (c *Client) questionCache(ctx context.Context, transport adapter.DNSTranspo
 		logRejectedResponse(c.logger, ctx, response)
 		return nil, ErrResponseRejectedCached
 	}
-	dnsquerylog.MarkCached(ctx)
+	dnsquerylog.MarkCached(ctx, response)
 	if isStale {
 		logOptimisticResponse(c.logger, ctx, response)
 	}

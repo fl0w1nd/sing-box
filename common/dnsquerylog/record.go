@@ -35,6 +35,9 @@ type record struct {
 	done   bool
 	// strategyRejected is kept out of Entry: it only decides the status.
 	strategyRejected bool
+	// cachedTypes are the query types answered from the cache. A lookup may
+	// answer one from the cache and ask a server for the other.
+	cachedTypes []string
 }
 
 func recordFromContext(ctx context.Context) *record {
@@ -106,6 +109,7 @@ func (r *record) finish(response *dns.Msg, addresses []netip.Addr, err error) En
 	entry.Rules = append([]RuleMatch(nil), r.entry.Rules...)
 	entry.Upstreams = append([]Upstream(nil), r.entry.Upstreams...)
 	strategyRejected := r.strategyRejected
+	cachedTypes := slices.Clone(r.cachedTypes)
 	r.access.Unlock()
 	entry.Duration = time.Since(r.start).Microseconds()
 	if response != nil {
@@ -120,7 +124,7 @@ func (r *record) finish(response *dns.Msg, addresses []netip.Addr, err error) En
 		entry.Rcode = dns.RcodeToString[dns.RcodeSuccess]
 	}
 	if entry.QueryType == "" {
-		entry.QueryType = upstreamQueryTypes(entry.Upstreams, addresses)
+		entry.QueryType = lookupQueryTypes(entry.Upstreams, cachedTypes, addresses)
 	}
 	if err != nil {
 		entry.Error = err.Error()
@@ -195,9 +199,10 @@ func rcodeFromError(err error) string {
 	return ""
 }
 
-// upstreamQueryTypes finds the query types of a lookup from its exchanges,
-// or from the addresses it got when all were answered from the cache.
-func upstreamQueryTypes(upstreams []Upstream, addresses []netip.Addr) string {
+// lookupQueryTypes finds the query types of a lookup from its exchanges, its
+// answers from the cache and the addresses it got, which may also come from a
+// rule.
+func lookupQueryTypes(upstreams []Upstream, cachedTypes []string, addresses []netip.Addr) string {
 	var types []string
 	addType := func(queryType string) {
 		if queryType != "" && !slices.Contains(types, queryType) {
@@ -207,13 +212,14 @@ func upstreamQueryTypes(upstreams []Upstream, addresses []netip.Addr) string {
 	for _, upstream := range upstreams {
 		addType(upstream.QueryType)
 	}
-	if len(types) == 0 {
-		for _, address := range addresses {
-			if address.Is4() {
-				addType("A")
-			} else {
-				addType("AAAA")
-			}
+	for _, queryType := range cachedTypes {
+		addType(queryType)
+	}
+	for _, address := range addresses {
+		if address.Is4() {
+			addType("A")
+		} else {
+			addType("AAAA")
 		}
 	}
 	slices.Sort(types)
@@ -255,20 +261,22 @@ func Rule(ctx context.Context, index int, rule adapter.DNSRule) {
 	rec.access.Unlock()
 }
 
-// MarkCached records that the query in ctx was answered from the cache.
-func MarkCached(ctx context.Context) {
+// MarkCached records that the query in ctx was answered with response from
+// the cache.
+func MarkCached(ctx context.Context, response *dns.Msg) {
 	rec := recordFromContext(ctx)
 	if rec == nil {
 		return
 	}
 	rec.access.Lock()
 	rec.entry.Cached = true
+	rec.cachedTypes = append(rec.cachedTypes, responseQueryType(response))
 	rec.access.Unlock()
 }
 
-// MarkOptimistic records that the query in ctx was answered from an expired
-// cache entry while it is refreshed in the background.
-func MarkOptimistic(ctx context.Context) {
+// MarkOptimistic records that the query in ctx was answered with response
+// from an expired cache entry while it is refreshed in the background.
+func MarkOptimistic(ctx context.Context, response *dns.Msg) {
 	rec := recordFromContext(ctx)
 	if rec == nil {
 		return
@@ -276,7 +284,15 @@ func MarkOptimistic(ctx context.Context) {
 	rec.access.Lock()
 	rec.entry.Cached = true
 	rec.entry.Optimistic = true
+	rec.cachedTypes = append(rec.cachedTypes, responseQueryType(response))
 	rec.access.Unlock()
+}
+
+func responseQueryType(response *dns.Msg) string {
+	if response == nil || len(response.Question) == 0 {
+		return ""
+	}
+	return dns.Type(response.Question[0].Qtype).String()
 }
 
 // MarkStrategyRejected records that the DNS client answered the query in ctx
@@ -300,10 +316,7 @@ func MarkRejected(ctx context.Context, response *dns.Msg) {
 		return
 	}
 	transportTag, _ := adapter.DNSTransportTagFromContext(ctx)
-	var queryType string
-	if response != nil && len(response.Question) > 0 {
-		queryType = dns.Type(response.Question[0].Qtype).String()
-	}
+	queryType := responseQueryType(response)
 	rec.access.Lock()
 	rec.entry.Rejected = true
 	if transportTag != "" {

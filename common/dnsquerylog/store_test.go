@@ -442,8 +442,9 @@ func TestRouterRecordsQueries(t *testing.T) {
 			finish(response, nil)
 			return response, nil
 		case "cached.test.":
-			MarkCached(ctx)
-			return answer(message, "1.2.3.4"), nil
+			response := answer(message, "1.2.3.4")
+			MarkCached(ctx, response)
+			return response, nil
 		case "fake.test.":
 			finish := BeginUpstream(ctx, fakeIP, message)
 			response := answer(message, "198.18.0.1")
@@ -604,8 +605,8 @@ func TestHooksWithoutStore(t *testing.T) {
 	message.SetQuestion("idle.test.", dns.TypeA)
 	ctx := context.Background()
 	BeginUpstream(ctx, &testTransport{tag: "remote"}, message)(nil, nil)
-	MarkCached(ctx)
-	MarkOptimistic(ctx)
+	MarkCached(ctx, nil)
+	MarkOptimistic(ctx, nil)
 	MarkRejected(ctx, nil)
 	MarkStrategyRejected(ctx)
 	_, finishBackground := BeginBackground(ctx, message)

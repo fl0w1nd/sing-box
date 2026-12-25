@@ -11,7 +11,7 @@ import (
 )
 
 func logCachedResponse(logger logger.ContextLogger, ctx context.Context, response *dns.Msg, ttl int) {
-	dnsquerylog.MarkCached(ctx)
+	dnsquerylog.MarkCached(ctx, response)
 	if logger == nil || len(response.Question) == 0 {
 		return
 	}
@@ -25,7 +25,7 @@ func logCachedResponse(logger logger.ContextLogger, ctx context.Context, respons
 }
 
 func logOptimisticResponse(logger logger.ContextLogger, ctx context.Context, response *dns.Msg) {
-	dnsquerylog.MarkOptimistic(ctx)
+	dnsquerylog.MarkOptimistic(ctx, response)
 	if logger == nil || len(response.Question) == 0 {
 		return
 	}
